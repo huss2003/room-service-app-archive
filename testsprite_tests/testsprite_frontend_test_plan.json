@@ -1,0 +1,319 @@
+[
+  {
+    "id": "TC001",
+    "title": "Login with valid credentials lands on the Home screen with tickets loaded",
+    "description": "Verifies a user can log in successfully and see the ticket list on the Home screen.",
+    "category": "Authentication (Login & Session)",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the login screen"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user lands on the Home screen"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a list of tickets is displayed"
+      }
+    ]
+  },
+  {
+    "id": "TC002",
+    "title": "Login with invalid credentials shows an authentication error and remains on login",
+    "description": "Verifies invalid credentials are rejected and the user is not logged in.",
+    "category": "Authentication (Login & Session)",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the login screen"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with invalid_user@example.com"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with invalid_password"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an invalid-credentials error is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user remains on the login screen"
+      }
+    ]
+  },
+  {
+    "id": "TC003",
+    "title": "App launch with an existing valid session auto-navigates to Home with tickets",
+    "description": "Verifies the session token is reused on app start to skip login and load tickets.",
+    "category": "Authentication (Login & Session)",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the login screen"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Close and relaunch the app"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user lands on the Home screen without being prompted to log in"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a list of tickets is displayed"
+      }
+    ]
+  },
+  {
+    "id": "TC004",
+    "title": "App launch without a valid session shows the login screen",
+    "description": "Verifies the app requires authentication when no valid session is available at startup.",
+    "category": "Authentication (Login & Session)",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Close and relaunch the app"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the login screen is displayed"
+      }
+    ]
+  },
+  {
+    "id": "TC005",
+    "title": "Home screen loads All tickets by default after login",
+    "description": "Verifies the default filter is All and tickets render on the Home screen.",
+    "category": "Ticket List & Filters (Home Screen)",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the login screen"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a list of tickets is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the All status filter is selected"
+      }
+    ]
+  },
+  {
+    "id": "TC006",
+    "title": "Switching to New/Unassigned filter updates the ticket list",
+    "description": "Verifies tapping the New/Unassigned status pill refreshes the list with the filtered results.",
+    "category": "Ticket List & Filters (Home Screen)",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the login screen"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Select the New/Unassigned status filter"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the New/Unassigned status filter is selected"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the ticket list is refreshed for the selected filter"
+      }
+    ]
+  },
+  {
+    "id": "TC007",
+    "title": "Pull-to-refresh reloads tickets for the currently selected filter",
+    "description": "Verifies the user can refresh the ticket list and it reloads without leaving the screen.",
+    "category": "Ticket List & Filters (Home Screen)",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the login screen"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Select the New/Unassigned status filter"
+      },
+      {
+        "type": "action",
+        "description": "Perform pull-to-refresh on the ticket list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a loading indicator is shown during refresh"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the ticket list is displayed after refresh completes"
+      }
+    ]
+  },
+  {
+    "id": "TC008",
+    "title": "Open staff picker and display a staff list",
+    "description": "Verifies the staff picker bottom sheet opens and renders staff members for assignment/reassignment.",
+    "category": "Staff List (Staff Picker Dialog)",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the login screen"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Open a ticket from the list"
+      },
+      {
+        "type": "action",
+        "description": "Open the staff picker for assignment or reassignment"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the staff picker bottom sheet is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a list of staff members is displayed"
+      }
+    ]
+  },
+  {
+    "id": "TC009",
+    "title": "Select a staff member from the staff picker closes the picker and reflects the selection",
+    "description": "Verifies selecting a staff member applies the selection and dismisses the bottom sheet.",
+    "category": "Staff List (Staff Picker Dialog)",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the login screen"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Open a ticket from the list"
+      },
+      {
+        "type": "action",
+        "description": "Open the staff picker for assignment or reassignment"
+      },
+      {
+        "type": "action",
+        "description": "Select the first staff member in the list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the staff picker bottom sheet is dismissed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the selected staff member is shown on the ticket details"
+      }
+    ]
+  }
+]

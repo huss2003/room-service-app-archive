@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "574540885257",
+    "project_id": "roomservice-740c0",
+    "storage_bucket": "roomservice-740c0.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:574540885257:android:95568eaa59d4ad0c7ef7d8",
+        "android_client_info": {
+          "package_name": "com.logicraft.roomservice"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC0AiffzbbRWA2r8K4uPrLyWYrkuky1c2g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

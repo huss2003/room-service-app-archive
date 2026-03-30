@@ -1,0 +1,102 @@
+project_name: room_service_app
+description: >
+  A Flutter mobile application for hotel/hospitality room service management.
+  Staff and Admin users can log in, view service request tickets, update ticket 
+  statuses (Unassigned → Assigned → Completed or Cancelled), reassign tickets 
+  to staff members, and receive push notifications via Firebase Cloud Messaging.
+
+tech_stack:
+  frontend:
+    framework: Flutter (Dart)
+    state_management: Provider (ChangeNotifier)
+    http_client: Dio
+    local_storage: SharedPreferences
+    notifications: Firebase Cloud Messaging + flutter_local_notifications
+    di: Kiwi (service locator)
+    navigation: Custom AppRouter (Navigator-based)
+    remote_config: Firebase Remote Config
+
+  backend:
+    type: REST API (external server)
+    base_url: "roomserviceadmin.babjisoftech.com/API/"
+    authentication: Bearer Token (JWT)
+    key_endpoints:
+      - "POST Users/ValidateUser  # Login"
+      - "POST Request/GetRequestListForAdminMobile  # Fetch tickets"
+      - "POST Request/m_ChangeRequestStatus  # Update ticket status"
+      - "GET Staff/GetStaffListForAdminMobile  # Fetch staff members"
+
+architecture:
+  pattern: Clean Architecture (3-layer)
+  layers:
+    - name: Presentation
+      description: Flutter Widgets, Screens, Providers (ViewModel)
+      screens:
+        - SplashScreen: Checks session, routes to Login or Home
+        - LoginScreen: Username/password form, calls login API
+        - HomeScreen: Lists tickets with filter pills, allows status change and reassign
+      widgets:
+        - RsScaffold, RsAppBar, Button, TextInputField
+        - PillPickerWidget (filter pills)
+        - TicketsListWidget (ticket cards)
+        - StaffPickerDialog (bottom sheet)
+        - TicketStatusChangeConfirmDialog (bottom sheet)
+        - LoadingListWidget, DialogHelper
+
+    - name: Domain
+      description: Repository interfaces
+      repositories:
+        - AuthenticationRepository
+        - TicketsRepository
+        - StaffRepository
+
+    - name: Data
+      description: Remote and local data sources, models
+      data_sources:
+        - AuthenticationRemoteDataSource (login via CommonClient)
+        - TicketsRemoteDataSource (fetch tickets, update status via ApiClient)
+        - StaffRemoteDataSource (fetch staff list via ApiClient)
+        - LocalDataSource (SharedPreferences – save/load UserModel)
+      models:
+        - UserModel (id, userName, token, roleName, rList of roles)
+        - TicketModel (requestId, requestNumber, roomNumber, serviceName, statusId, etc.)
+        - StaffModel (userid, displayName)
+
+features:
+  - Login with User ID and Password
+  - Splash screen session persistence (auto-login if token saved)
+  - Role-based access: Admin vs Staff
+  - Ticket list with status filters (All, New/Unassigned, In Process, Completed)
+  - Ticket status progression: Unassigned → Assigned → Completed
+  - Cancel ticket (Admin only)
+  - Reassign ticket to different staff member (Admin only)
+  - Staff picker dialog (bottom sheet)
+  - Confirmation dialogs before status changes
+  - Pull-to-refresh ticket list
+  - Logout with confirmation dialog
+  - Push notifications via FCM
+  - App version check via Firebase Remote Config
+
+roles:
+  - Admin: Can view all tickets, assign, complete, cancel, reassign
+  - Staff: Can view assigned tickets, mark as completed
+
+ticket_statuses:
+  - 0: All
+  - 1: Unassigned (New)
+  - 2: Assigned (In Process)
+  - 4: Completed
+  - 5: Cancelled
+
+test_relevant_areas:
+  - Model parsing (TicketModel.fromJson, UserModel.fromJson, UserModel roles)
+  - TicketStatus logic (getNextAction, canCancelTicket, getLabel, allowedActionsForRole)
+  - Role-based permission checks (isAdminMember, isStaffMember, isUserPermittedAction)
+  - HomeScreenProvider logic (state transitions, filter updates)
+  - Login flow UI (empty fields, invalid credentials, success navigation)
+  - Ticket list rendering and filter pill selection
+  - Status change confirmation dialog flow
+  - Staff reassign flow
+  - Logout confirmation dialog
+  - Pull-to-refresh behavior
+  - Error state display

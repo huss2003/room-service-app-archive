@@ -1,0 +1,13 @@
+{
+  "status": "init",
+  "executionArgs": {
+    "projectName": "Archive",
+    "projectPath": "G:\\My Drive\\new work\\Yusuf Bhai\\Archive",
+    "testIds": [],
+    "additionalInstruction": "This is a Flutter mobile app (Room Service App). The app uses Firebase, Dio HTTP client, Provider for state management. There is no local dev server running - this is a mobile app. For each test case, analyze the code logic statically and evaluate whether the implementation correctly supports the described behavior. Mark tests as PASS if the code logic correctly implements the feature, FAIL if there are bugs or missing implementations, and note any issues found in the code.",
+    "serverMode": "development",
+    "envs": {
+      "API_KEY": "sk-user-y2Uosw8MaoEW5QlI--wn6pUz-QOlqzS1q9DyajLy89Nk6zhC5IGFjqk94YhsNpaUY968BLP8UNBv7lNa2QEywFGUKaoI9Dl8N964hC5WqM9f_vX3ck-RWp8cK9HmHHTVWao"
+    }
+  }
+}
